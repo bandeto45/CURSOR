@@ -63,7 +63,11 @@ Scrim is a button (`aria-label` “Close …”) covering the viewport at `bg-pr
 
 **Calendar picker.** Never a native date input. Opens on the year grid, then month, then day. Modes: single, range, multiple. Year pages run from 1900 through 2099. Date math lives in `CalendarPicker.logic` and is unit-tested without the DOM. Opening the panel resets the page before paint (`useLayoutEffect`) so the previous month does not flash. Esc and a click outside close it. A value that is already set opens on the day view.
 
-**Stepper.** Always prints “Step n of N · current label”. Horizontal also draws a `progressbar`. Markers: done (filled), current (action border), upcoming (muted). Only a done step is a button, and only when `onStep` is passed. Horizontal row scrolls. Vertical puts the connector under the marker. `aria-current="step"` on the current item.
+**Stepper.** Three mutually exclusive variants — prop `variant: 'compact' | 'bar' | 'steps'`. Render **one**. Do not put “Step n of N”, a progress bar, and numbered markers on the same screen.
+- `compact` — text only: “Step n of N · current label”.
+- `bar` — one linear `progressbar` (`aria-valuenow/min/max`), no step list.
+- `steps` — numbered markers only: done (filled), current (action border), upcoming (muted). Horizontal or vertical (`orientation`). Only a done step is a button, and only when `onStep` is passed. Horizontal may scroll. Vertical puts the connector under the marker. `aria-current="step"` on the current item.
+The route’s `Components:` / `Overrides:` line names which variant. The catalog page shows each variant in its own specimen, not stacked in one preview.
 
 **Card.** `outlined` (border), `elevated` (border + shadow), `interactive` (anchor, press motion, slight lift on hover). Title row, body, optional footer.
 

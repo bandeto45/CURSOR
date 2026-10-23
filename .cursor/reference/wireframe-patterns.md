@@ -91,10 +91,11 @@ MOBILE <768                     TABLET (centered card, stepper top)   DESKTOP (t
 └──────────────────┘
 ```
 - **Photo:** none in the field column. The live-summary aside (desktop) may hold a small preview (e.g. `MapPanel`) when the concept calls for it — never a decorative photo.
-- **Icons:** field-level validation icon (16px), right-aligned inside the input, on error/success; step dots/numbers in the stepper.
+- **Icons:** field-level validation icon (16px), right-aligned inside the input, on error/success; step dots/numbers only when the route’s stepper variant is `steps`.
 - **Buttons:** exactly one primary per step ("Continue"/"Submit") — full-width + sticky-bottom on mobile, inline bottom-right of the card on tablet/desktop. "Back" is a secondary/ghost `Button` or a `Back` icon, never visually competing with the primary.
 - **Menu:** none — a wizard suppresses the main nav chrome; `Back` substitutes for it.
 - **Sections, in order:** Step indicator → Field group(s) → (desktop) live summary aside → Primary CTA.
+- **Stepper variant:** the diagram above shows **one** `StepperProgress` per class — `compact` (“Step 2 of 4”) on mobile, `steps` (①─②─③─④) on tablet/desktop. A third option is `bar` (linear progress only). Never put compact + bar + steps on the same screen. The route picks one variant per layout class.
 
 ## 5. Settings / profile
 
