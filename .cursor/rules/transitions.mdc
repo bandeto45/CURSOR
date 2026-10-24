@@ -1,7 +1,7 @@
 ---
 description: Page and element transitions — native-feel on mobile, restrained on tablet/desktop; tokens, per-route map, gestures, reduced motion
 alwaysApply: false
-globs: "**/*.{jsx,tsx,js,ts,vue,html,css}"
+globs: "src/**/*.{jsx,tsx,js,ts,vue,html,css},app/**/*.{jsx,tsx,js,ts,vue,html,css},components/**/*.{jsx,tsx,js,ts,vue,html,css},pages/**/*.{jsx,tsx,js,ts,vue,html,css},routes/**/*.{jsx,tsx,js,ts,vue,html,css}"
 ---
 
 # Transitions

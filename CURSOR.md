@@ -24,7 +24,7 @@ Triggers: user says install / setup / copy this pack, Profile still has `TBD`, o
 - [ ] Layout is **set**: strategy recorded; every route in `route-layouts.mdc` has its pattern and Style — mobile · tablet · desktop. No “recommend later”
 - [ ] Wireframes are **set**: every v1 route has a diagram in `reference/wireframes/<group>.md` (structure, sections, photo, icon, button, menu)
 - [ ] `phase-plan.mdc` filled (endpoints `E`, units `U` for P1–P5)
-- [ ] Proposal package drafted from `.cursor/templates/` (deck, Letter document + PDF, guide skeleton) and reviewed by the dev — may finish inside P1
+- [ ] Proposal package drafted from `.cursor/templates/` (deck, Letter-size React document, guide skeleton) and reviewed by the dev — may finish inside P1
 - [ ] Environments + deploy method chosen; live env path confirmed: **GitHub Environments/Secrets** (`/deploy setup`)
 - [ ] Pointer files generated; Handoff Log started; default rules untouched
 - [ ] Getting Started guide shown (`/guide`); dev knows the resume prompt and the token tips
@@ -99,6 +99,9 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | 2026-10-11 | Cursor | pack | Implementation list is back in `implementation-phases.mdc` (P1–P5 checkboxes). `phase-plan.mdc` only splits each item into functions | — |
 | 2026-10-11 | Cursor | pack | Every phase exit is review → find gaps → fix → pass. Next phase stays closed until the dev says exit OK | — |
 | 2026-10-11 | Cursor | pack | Proposal presentation is React only. HTML and native decks are not allowed | — |
+| 2026-10-24 | Claude | pack | Token-efficiency audit: fixed corrupted backend/security glob JSON; removed the duplicate scoped/onDemand glob metadata from `settings.json` (single source = each rule's own frontmatter + CURSOR.md §6/§7); scoped `ui-styling`/`ui-components`/`transitions`/`project-structure` globs to `src/app/components/pages/routes` instead of every `*.js`/`*.css` file (keeps config files from pulling in UI rules). Kept backend/security/testing multi-language globs generic per dev's choice | — |
+| 2026-10-24 | Claude | pack | Follow-up audit: narrowed `backend.mdc`/`security.mdc` globs to `**/*.php` (dev revisited the earlier "keep generic" call, now explicit React+PHP+Tailwind+MySQL scope); added a jump-to-heading hint for `implementation-phases.mdc` in §6 load map. Declined: dropping prisma/alembic from `database.mdc`, adding a PHP pattern to `testing.mdc` — dev did not approve those two | — |
+| 2026-10-24 | Claude | pack | Dev correction: the proposal document is the React `/proposal` route at Letter size — not a shipped `.pdf`. Removed `proposal.pdf` as a required output/artifact from `proposal.mdc`, `implementation-phases.mdc` (P1.7a + exit gate), `CURSOR.md` install checklist, and the stale `project-structure.mdc` folder tree. The in-app "Print / Save as PDF" button stays — that's an optional export for whoever views the page, not a build deliverable | — |
 
 ---
 
@@ -109,7 +112,7 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | Moment | Read |
 |--------|------|
 | **Dev asks how to use it / tips** | `reference/usage-guide.md` (`/guide`) |
-| **Every session** | Profile · Handoff Log · the current phase's checkboxes in **`implementation-phases.mdc`** (what is implemented) · `phase-plan.mdc` only for the functions under the open checkbox |
+| **Every session** | Profile · Handoff Log · the current phase's checkboxes in **`implementation-phases.mdc`** (what is implemented — jump to its `## P<n>` heading, not the whole file) · `phase-plan.mdc` only for the functions under the open checkbox |
 | **Phase exit** | Checkboxes in `implementation-phases.mdc` · `/phase-exit` |
 | **Intake / P1** | `reference/intake.md` · `concept-domain` · `design-direction` · `layout-strategy` (+ `reference/layout-patterns.md`) · `route-layouts` · `project-structure` · `database` (+ `reference/migrations.md`) · `proposal` (+ `templates/`) |
 | **P2 building a screen** | its `R-nn` block in `route-layouts` · its wireframe (`reference/wireframes/<group>.md`, grammar: `reference/wireframe-patterns.md`) · `ui-styling` · `ui-components` §1b + `reference/components/implementation.md` + the group file of the components it uses · `forms` · `icons-states` · `transitions` · `validation` (client) |

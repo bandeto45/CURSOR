@@ -18,7 +18,7 @@ Close the **current** phase before the next one starts. P2 does not start until 
 ## Steps
 
 1. Read `CURSOR.md` → **Current phase**. Done or not is the checkboxes for that phase in `implementation-phases.mdc`.
-2. Confirm each checked item has its `U-nn` rows `done` in `phase-plan.mdc`. P1 also needs the proposal package approved (deck, Letter PDF, guide).
+2. Confirm each checked item has its `U-nn` rows `done` in `phase-plan.mdc`. P1 also needs the proposal package approved (deck, Letter-size React document, guide).
 3. **Code review** this phase's diff — correctness, security, tests, conventions (`/pr-review` dimensions). Write the findings.
 4. **Find gaps** against this phase's checkboxes, `phase-plan.mdc`, and `route-layouts.mdc` (missing items, states, tests, layout drift, authz).
 5. **Fix** every finding and every gap in this phase. Review the fixes again. An unfixed bug blocks the gate. `deferred (reason)` only when the dev wrote that on the line.

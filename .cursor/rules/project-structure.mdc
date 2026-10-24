@@ -1,7 +1,7 @@
 ---
 description: Ready structure per surface — web, mobile, or web + mobile in ONE project with Layout Responsive; React.js or Native flavor
 alwaysApply: false
-globs: "**/*.{jsx,tsx,js,ts,vue,html,css}"
+globs: "src/**/*.{jsx,tsx,js,ts,vue,html,css},app/**/*.{jsx,tsx,js,ts,vue,html,css},components/**/*.{jsx,tsx,js,ts,vue,html,css},pages/**/*.{jsx,tsx,js,ts,vue,html,css},routes/**/*.{jsx,tsx,js,ts,vue,html,css}"
 ---
 
 # Project structure
@@ -32,7 +32,7 @@ Everything below is written in `react` names; `native` uses the mapping above wi
 <project>/
 ├─ CURSOR.md  AGENTS.md  CLAUDE.md  .cursor/          # the pack
 ├─ docs/
-│  ├─ proposal/   deck/  proposal.html  (→ proposal.pdf)   # P1 (proposal.mdc)
+│  ├─ proposal/   deck/                                     # P1 (proposal.mdc) — React app; /proposal route is the Letter document
 │  └─ GUIDE.md                                             # P1 skeleton, P5 final
 ├─ app/                                # frontend (one project for every surface)
 │  ├─ index.html   package.json   tailwind.config.*        # tokens from the approved direction

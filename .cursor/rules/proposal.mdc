@@ -13,7 +13,7 @@ alwaysApply: false
 | Deliverable | Format | Template | Output |
 |-------------|--------|----------|--------|
 | **Proposal presentation** | **React only** (Vite). Not HTML, not a single static file, not another framework | `deck-react/` | `docs/proposal/deck/` |
-| **Proposal document** | **React route** `/proposal` in the same Vite app. US Letter 8.5 × 11 in, Print → PDF. Not a standalone HTML file | `deck-react/` (document view) · section outline in `proposal-doc/proposal.html` | `docs/proposal/deck/` · `proposal.pdf` |
+| **Proposal document** | **React route** `/proposal` in the same Vite app. US Letter 8.5 × 11 in, print-ready. Not a standalone HTML file, not a shipped PDF | `deck-react/` (document view) · section outline in `proposal-doc/proposal.html` | `docs/proposal/deck/` |
 | **Guide** | Markdown | `guide/GUIDE.md` | `docs/GUIDE.md` (skeleton in P1, finished in P5) |
 
 ### 2. Presentation (locked)

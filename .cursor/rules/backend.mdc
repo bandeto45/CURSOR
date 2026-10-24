@@ -1,6 +1,6 @@
 ---
 description: Backend rules — API shape, authz, logging, and endpoint quality
-globs: "api/**,server/**,backend/**,src/server/**,**/*.{php,py,rb,go,java,kt,cs,ex,rs}"
+globs: "api/**,server/**,backend/**,src/server/**,**/*.php"
 alwaysApply: false
 ---
 

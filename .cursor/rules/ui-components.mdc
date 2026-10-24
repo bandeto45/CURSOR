@@ -1,7 +1,7 @@
 ---
 description: UI component catalog — the one spec every shared component follows (foundations, layout, navigation, actions, overlays, inputs, lists, media, network/marketing, app/system, hooks)
 alwaysApply: false
-globs: "**/*.{jsx,tsx,js,ts,vue,html,css}"
+globs: "src/**/*.{jsx,tsx,js,ts,vue,html,css},app/**/*.{jsx,tsx,js,ts,vue,html,css},components/**/*.{jsx,tsx,js,ts,vue,html,css},pages/**/*.{jsx,tsx,js,ts,vue,html,css},routes/**/*.{jsx,tsx,js,ts,vue,html,css}"
 ---
 
 # UI components
