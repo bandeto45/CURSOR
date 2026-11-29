@@ -40,6 +40,7 @@ alwaysApply: true
 - Ship an admin area (when an admin or staff role exists) without **CMS CRUD** (list, detail, create, edit, soft delete) on its records and content, or a report that does not print on **US Letter**, or omit graphs on those reports (`admin.mdc`)
 - Skip shared 404 / status-error / empty screens, skeletons, or lazy load
 - Mix Bootstrap/MUI/other themes with the Tailwind product skin
+- Put a thick single-side border (`border-l/r/t/b-*` above 1px) on a rounded container (`rounded-*`) — use the inset `before:` accent bar in `ui-styling.mdc`
 - Turn SEO on without Schema.org JSON-LD
 
 ## Secrets & deploy

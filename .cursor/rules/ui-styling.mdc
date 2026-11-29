@@ -42,6 +42,26 @@ Layout *strategy* (normal / layout / auto), breakpoints, and per-route layouts: 
 ### Typography
 Theme scale only (`text-xs`…`text-4xl+`); `h1`–`h6` map to the display scale; body `text-base leading-relaxed`; muted via token; links use brand color + underline-offset on hover; labels `text-sm font-medium`.
 
+### Borders & accent indicators
+A rounded container never carries a thick single-side border. `rounded-*` + `border-l-4` (or `-r-`, `-t-`, `-b-` above 1px) pinches into the corner curves. The accent is a separate bar, drawn with `before:` on a `relative` container that keeps a uniform hairline border (or none).
+
+| Part | Rule |
+|------|------|
+| Container | `relative rounded-* border border-border` (or borderless). Never `border-l-*` / `border-r-*` / `border-t-*` / `border-b-*` wider than 1px together with `rounded-*` |
+| Thickness | 2–4px (`w-[3px]` / `w-1` on left·right, `h-[3px]` / `h-1` on top·bottom). Compact cards: 2–3px |
+| Length | Below 90% of that side — recommended 70–80%, centered (`h-[75%]` + `top-1/2 -translate-y-1/2`; horizontal: `w-[75%]` + `left-1/2 -translate-x-1/2`). Never full height or width |
+| Bar corners | Inner-facing end rounded, flush to the edge: left `rounded-r-full` · right `rounded-l-full` · top `rounded-b-full` · bottom `rounded-t-full` |
+| Color | Theme tokens only: `before:bg-primary` · `before:bg-success` · `before:bg-destructive`. Status also gets text or an icon, never color alone |
+| Spacing | Add padding on the bar side (`pl-5`, `pr-5`, `pt-5`, `pb-5`) so content stays clear of the bar |
+
+```html
+<div class="relative rounded-xl border border-border bg-card p-4 pl-5
+  before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+  before:h-[75%] before:w-[3px] before:rounded-r-full before:bg-primary">…</div>
+```
+
+Live sample for every side and tone: `component.html`.
+
 ### Shared components
 Every component (button, alert, forms, picker, modal, popover, slides, card, navbar, tabs, loader, list, chart, FAB, …) follows the catalog and Component Spec in `ui-components.mdc` and lives in `components/ui/<group>/`. Behaviors that apply everywhere: Button never double-submits; Alert is never `window.alert`; Modal traps focus and closes on Esc; which loader to use is the table in `icons-states.mdc`; charts use theme colors and a table fallback.
 
@@ -58,6 +78,7 @@ Every component (button, alert, forms, picker, modal, popover, slides, card, nav
 
 ## Do not
 - Inline styles for colors/spacing that bypass tokens (rare dynamic values excepted)
+- Put a thick single-side border on a rounded container, or run an accent bar the full side length (see Borders & accent indicators)
 - Remove focus rings or back affordances for aesthetics
 - Add a second spacing or type scale outside the Tailwind theme
 - Replace Button/Modal/Form primitives with ad-hoc copies
