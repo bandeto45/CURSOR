@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ui-styling — Borders &amp; accent indicators</title>
+  <!-- Sample page only. Real projects compile Tailwind; the CDN is used here so the exact classes are visible and live. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            background: 'var(--color-bg)',
+            card: 'var(--color-card)',
+            border: 'var(--color-border)',
+            foreground: 'var(--color-fg)',
+            'muted-foreground': 'var(--color-muted)',
+            primary: 'var(--color-primary)',
+            success: 'var(--color-success)',
+            destructive: 'var(--color-destructive)',
+            ring: 'var(--color-ring)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --color-bg: #f6f5f2;
+      --color-card: #fcfbf9;
+      --color-border: #e3e1dc;
+      --color-fg: #25272b;
+      --color-muted: #62666d;
+      --color-primary: #3b5bdb;
+      --color-success: #2f8f5b;
+      --color-destructive: #c2413b;
+      --color-ring: #3b5bdb;
+    }
+    .dark {
+      --color-bg: #1c1e22;
+      --color-card: #25282d;
+      --color-border: #363a40;
+      --color-fg: #e6e6e3;
+      --color-muted: #a0a4ab;
+      --color-primary: #7c93f0;
+      --color-success: #5dbb8a;
+      --color-destructive: #e57a74;
+      --color-ring: #7c93f0;
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body class="bg-background text-foreground antialiased text-base leading-relaxed">
+  <main class="mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-14">
+
+    <header class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wide text-muted-foreground">ui-styling · Component sample</p>
+        <h1 class="mt-1 text-3xl font-semibold">Borders &amp; accent indicators</h1>
+        <p class="mt-2 max-w-prose text-muted-foreground">
+          A rounded container never carries a thick single-side border. Keep a hairline border all around and draw the accent as a separate
+          <code class="rounded bg-border px-1 text-sm">before:</code> bar: 2–4px wide, 70–80% of the side, centered, with the inner end rounded.
+        </p>
+      </div>
+      <button id="theme" type="button"
+        class="min-h-11 rounded-lg border border-border bg-card px-4 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        aria-pressed="false">Toggle dark</button>
+    </header>
+
+    <!-- 1. Wrong vs right -->
+    <section class="mt-12" aria-labelledby="s1">
+      <h2 id="s1" class="text-xl font-semibold">1. Wrong vs right</h2>
+      <div class="mt-4 grid gap-6 md:grid-cols-2">
+
+        <!-- WRONG -->
+        <div>
+          <p class="mb-2 text-sm font-medium text-destructive">Wrong — thick border on a rounded card</p>
+          <div class="rounded-3xl border border-border border-l-8 border-l-primary bg-card p-5">
+            <h3 class="font-semibold">Order #1024</h3>
+            <p class="text-sm text-muted-foreground">Pending payment. The left border pinches into both corner curves.</p>
+          </div>
+          <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-card p-3 text-xs"><code>&lt;div class="rounded-3xl border border-l-8
+  border-l-primary ..."&gt;</code></pre>
+        </div>
+
+        <!-- RIGHT -->
+        <div>
+          <p class="mb-2 text-sm font-medium text-success">Right — inset <code>before:</code> accent bar</p>
+          <div class="relative rounded-3xl border border-border bg-card p-5 pl-6
+            before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+            before:h-[75%] before:w-[3px] before:rounded-r-full before:bg-primary">
+            <h3 class="font-semibold">Order #1024</h3>
+            <p class="text-sm text-muted-foreground">Pending payment. The bar sits clear of the corners and stays under 90% of the height.</p>
+          </div>
+          <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-card p-3 text-xs"><code>&lt;div class="relative rounded-3xl border border-border pl-6
+  before:content-[''] before:absolute before:left-0
+  before:top-1/2 before:-translate-y-1/2
+  before:h-[75%] before:w-[3px]
+  before:rounded-r-full before:bg-primary"&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Four sides -->
+    <section class="mt-14" aria-labelledby="s2">
+      <h2 id="s2" class="text-xl font-semibold">2. Every side</h2>
+      <p class="mt-1 text-muted-foreground">The bar’s inner-facing end is rounded; the end touching the edge stays flush.</p>
+      <div class="mt-4 grid gap-6 sm:grid-cols-2">
+
+        <!-- Left -->
+        <div>
+          <div class="relative rounded-xl border border-border bg-card p-4 pl-5
+            before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+            before:h-[75%] before:w-[3px] before:rounded-r-full before:bg-primary">
+            <h3 class="text-sm font-semibold">Left</h3>
+            <p class="text-sm text-muted-foreground">Default for notes and status cards.</p>
+          </div>
+          <p class="mt-2 text-xs text-muted-foreground"><code>left-0 · h-[75%] · w-[3px] · rounded-r-full</code></p>
+        </div>
+
+        <!-- Right -->
+        <div>
+          <div class="relative rounded-xl border border-border bg-card p-4 pr-5
+            before:content-[''] before:absolute before:right-0 before:top-1/2 before:-translate-y-1/2
+            before:h-[75%] before:w-[3px] before:rounded-l-full before:bg-primary">
+            <h3 class="text-sm font-semibold">Right</h3>
+            <p class="text-sm text-muted-foreground">Use for trailing emphasis or RTL layouts.</p>
+          </div>
+          <p class="mt-2 text-xs text-muted-foreground"><code>right-0 · h-[75%] · w-[3px] · rounded-l-full</code></p>
+        </div>
+
+        <!-- Top -->
+        <div>
+          <div class="relative rounded-xl border border-border bg-card p-4 pt-5
+            before:content-[''] before:absolute before:top-0 before:left-1/2 before:-translate-x-1/2
+            before:h-[3px] before:w-[75%] before:rounded-b-full before:bg-primary">
+            <h3 class="text-sm font-semibold">Top</h3>
+            <p class="text-sm text-muted-foreground">Good for tiles, plans, and KPI cards.</p>
+          </div>
+          <p class="mt-2 text-xs text-muted-foreground"><code>top-0 · w-[75%] · h-[3px] · rounded-b-full</code></p>
+        </div>
+
+        <!-- Bottom -->
+        <div>
+          <div class="relative rounded-xl border border-border bg-card p-4 pb-5
+            before:content-[''] before:absolute before:bottom-0 before:left-1/2 before:-translate-x-1/2
+            before:h-[3px] before:w-[75%] before:rounded-t-full before:bg-primary">
+            <h3 class="text-sm font-semibold">Bottom</h3>
+            <p class="text-sm text-muted-foreground">Good for selected tabs and active rows.</p>
+          </div>
+          <p class="mt-2 text-xs text-muted-foreground"><code>bottom-0 · w-[75%] · h-[3px] · rounded-t-full</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2b. Nested cards -->
+    <section class="mt-14" aria-labelledby="s2b">
+      <h2 id="s2b" class="text-xl font-semibold">2b. Nested cards (concentric corners)</h2>
+      <p class="mt-1 text-muted-foreground">Inner radius = outer radius − padding. The same value on both leaves a visible gap at the corner.</p>
+      <div class="mt-4 grid gap-6 md:grid-cols-2">
+
+        <!-- WRONG: same radius -->
+        <div>
+          <p class="mb-2 text-sm font-medium text-destructive">Wrong — same radius on parent and child</p>
+          <div class="rounded-3xl border border-border bg-card p-2">
+            <div class="rounded-3xl border border-border bg-card p-4">
+              <h3 class="font-semibold">Order #1024</h3>
+              <p class="text-sm text-muted-foreground">The child corners do not follow the parent curve.</p>
+            </div>
+          </div>
+          <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-card p-3 text-xs"><code>&lt;div class="rounded-3xl p-2"&gt;
+  &lt;div class="rounded-3xl p-4"&gt;</code></pre>
+        </div>
+
+        <!-- RIGHT: child = parent − padding -->
+        <div>
+          <p class="mb-2 text-sm font-medium text-success">Right — child radius = parent − padding (24 − 8 = 16)</p>
+          <div class="rounded-3xl border border-border bg-card p-2">
+            <div class="rounded-2xl border border-border bg-card p-4">
+              <h3 class="font-semibold">Order #1024</h3>
+              <p class="text-sm text-muted-foreground">The curves share one center, so the gap stays even.</p>
+            </div>
+          </div>
+          <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-card p-3 text-xs"><code>&lt;div class="rounded-3xl p-2"&gt;
+  &lt;div class="rounded-2xl p-4"&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2c. Content inside a card -->
+    <section class="mt-14" aria-labelledby="s2c">
+      <h2 id="s2c" class="text-xl font-semibold">2c. Content inside a card</h2>
+      <p class="mt-1 text-muted-foreground">Card radius − padding gives the inner radius for buttons, inputs, and images. A pill badge is exempt.</p>
+      <div class="mt-4 grid gap-6 md:grid-cols-2">
+
+        <!-- WRONG: same radius as the card -->
+        <div>
+          <p class="mb-2 text-sm font-medium text-destructive">Wrong — children copy the card radius</p>
+          <div class="space-y-2 rounded-2xl border border-border bg-card p-2">
+            <div class="h-20 rounded-2xl bg-border"></div>
+            <button type="button" class="min-h-11 w-full rounded-2xl bg-primary px-4 text-sm font-medium text-card">Pay now</button>
+            <input type="text" placeholder="Card number" class="min-h-11 w-full rounded-2xl border border-border bg-background px-3 text-base" />
+          </div>
+          <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-card p-3 text-xs"><code>&lt;div class="rounded-2xl p-2"&gt;
+  &lt;button class="rounded-2xl"&gt;…&lt;/button&gt;</code></pre>
+        </div>
+
+        <!-- RIGHT: child = card − padding (16 − 8 = 8) -->
+        <div>
+          <p class="mb-2 text-sm font-medium text-success">Right — child radius = 16 − 8 = 8 (<code>rounded-lg</code>)</p>
+          <div class="space-y-2 rounded-2xl border border-border bg-card p-2">
+            <div class="h-20 rounded-lg bg-border"></div>
+            <button type="button" class="min-h-11 w-full rounded-lg bg-primary px-4 text-sm font-medium text-card">Pay now</button>
+            <input type="text" placeholder="Card number" class="min-h-11 w-full rounded-lg border border-border bg-background px-3 text-base" />
+            <span class="inline-flex rounded-full bg-border px-3 py-1 text-xs">Pill badge (exempt)</span>
+          </div>
+          <pre class="mt-3 overflow-x-auto rounded-lg border border-border bg-card p-3 text-xs"><code>&lt;div class="rounded-2xl p-2"&gt;
+  &lt;button class="rounded-lg"&gt;…&lt;/button&gt;
+  &lt;span class="rounded-full"&gt;…&lt;/span&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tones + status text -->
+    <section class="mt-14" aria-labelledby="s3">
+      <h2 id="s3" class="text-xl font-semibold">3. Tones (token colors, status never by color alone)</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        <div class="relative rounded-xl border border-border bg-card p-4 pl-5
+          before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+          before:h-[75%] before:w-[3px] before:rounded-r-full before:bg-primary">
+          <p class="text-xs font-medium uppercase tracking-wide text-primary">Info</p>
+          <p class="text-sm">Your report is being prepared.</p>
+        </div>
+        <div class="relative rounded-xl border border-border bg-card p-4 pl-5
+          before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+          before:h-[75%] before:w-[3px] before:rounded-r-full before:bg-success">
+          <p class="text-xs font-medium uppercase tracking-wide text-success">Success</p>
+          <p class="text-sm">Payment received.</p>
+        </div>
+        <div class="relative rounded-xl border border-border bg-card p-4 pl-5
+          before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+          before:h-[75%] before:w-[3px] before:rounded-r-full before:bg-destructive">
+          <p class="text-xs font-medium uppercase tracking-wide text-destructive">Error</p>
+          <p class="text-sm">Card was declined. Try another method.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. In context: list rows -->
+    <section class="mt-14" aria-labelledby="s4">
+      <h2 id="s4" class="text-xl font-semibold">4. In context — list rows</h2>
+      <ul class="mt-4 space-y-3">
+        <li class="relative rounded-lg border border-border bg-card px-5 py-3
+          before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+          before:h-[70%] before:w-0.5 before:rounded-r-full before:bg-success">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-sm font-medium">Delivered</span>
+            <span class="text-xs text-muted-foreground">Today, 10:42</span>
+          </div>
+        </li>
+        <li class="relative rounded-lg border border-border bg-card px-5 py-3
+          before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+          before:h-[70%] before:w-0.5 before:rounded-r-full before:bg-primary">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-sm font-medium">Out for delivery</span>
+            <span class="text-xs text-muted-foreground">Today, 08:15</span>
+          </div>
+        </li>
+        <li class="relative rounded-lg border border-border bg-card px-5 py-3
+          before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2
+          before:h-[70%] before:w-0.5 before:rounded-r-full before:bg-destructive">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-sm font-medium">Payment failed</span>
+            <span class="text-xs text-muted-foreground">Yesterday, 19:03</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Spec -->
+    <section class="mt-14" aria-labelledby="s5">
+      <h2 id="s5" class="text-xl font-semibold">5. Spec</h2>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
+        <table class="w-full text-left text-sm">
+          <caption class="sr-only">Accent bar rules</caption>
+          <thead class="text-muted-foreground">
+            <tr><th class="px-4 py-3 font-medium">Part</th><th class="px-4 py-3 font-medium">Rule</th></tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr><td class="px-4 py-3 font-medium">Container</td><td class="px-4 py-3"><code>relative rounded-* border border-border</code>. Never <code>border-l/r/t/b-*</code> above 1px together with <code>rounded-*</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium">Thickness</td><td class="px-4 py-3">2–4px (<code>w-[3px]</code>, <code>w-1</code>; compact: 2–3px)</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Length</td><td class="px-4 py-3">Below 90% of the side, recommended 70–80%, centered</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Bar corners</td><td class="px-4 py-3">left <code>rounded-r-full</code> · right <code>rounded-l-full</code> · top <code>rounded-b-full</code> · bottom <code>rounded-t-full</code></td></tr>
+            <tr><td class="px-4 py-3 font-medium">Nested radius</td><td class="px-4 py-3">Inner = outer − padding (<code>rounded-3xl p-2</code> → <code>rounded-2xl</code>). Never the same radius on both</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Color</td><td class="px-4 py-3">Tokens only (<code>before:bg-primary</code> · <code>success</code> · <code>destructive</code>); add text or an icon for status</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Spacing</td><td class="px-4 py-3">Pad the bar side (<code>pl-5</code> · <code>pr-5</code> · <code>pt-5</code> · <code>pb-5</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const btn = document.getElementById('theme');
+    btn.addEventListener('click', () => {
+      const on = document.documentElement.classList.toggle('dark');
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  </script>
+</body>
+</html>

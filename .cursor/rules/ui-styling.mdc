@@ -62,6 +62,41 @@ A rounded container never carries a thick single-side border. `rounded-*` + `bor
 
 Live sample for every side and tone: `component.html`.
 
+### Nested radius (concentric corners)
+A rounded child inside a rounded parent does not reuse the parent's radius. The inner radius is the outer radius minus the padding between them, so both curves share one center. The same value on both leaves a visible gap at the corner.
+
+| Part | Rule |
+|------|------|
+| Formula | `inner radius = outer radius − padding` (same side), measured from the parent's inner border edge. Equivalent: `outer = inner + padding` |
+| Tailwind | Parent `rounded-3xl` (24px) + `p-2` (8px) → child `rounded-2xl` (16px). Off-scale: `rounded-[calc(1.5rem-0.5rem)]` |
+| Flush side | Padding 0 on a side means the child touches the parent edge there. Its corner on that side keeps the parent's radius, not a smaller one |
+| Accent on child | The bar sits inside the child's box with padding on its side (`pl-5`). Do not put a child bar on a side that touches the parent edge |
+| One accent level | Parent and child never both carry a bar on the same side. One accent level per group of nested cards |
+| Clipping | `overflow-hidden` on the parent clips any bar that reaches its corner. Use it only when no bar touches the edge |
+
+```html
+<div class="rounded-3xl border border-border bg-card p-2">      <!-- outer 24px -->
+  <div class="rounded-2xl border border-border bg-card p-4">    <!-- inner 16px = 24 − 8 -->
+    ...
+  </div>
+</div>
+```
+
+#### Content inside a rounded card
+The same formula applies to every element inside a padded rounded card. Pick the row that matches the element.
+
+| Content | Radius rule |
+|---------|-------------|
+| Button, input, select, textarea | `inner = card radius − card padding`. Keep `min-h-11` for the touch target |
+| Image or media in a padded card | `inner = card radius − card padding` |
+| Image flush to the card edge (`p-0` on that side) | Takes the card's corners on that side. Card uses `overflow-hidden` |
+| Pill button, badge, chip, avatar (`rounded-full`) | Exempt. A full pill is always half its height, so no formula |
+| Segmented control or button group | `group radius = button radius + group padding`. Outer buttons follow the group's curve; inner buttons use the inner radius |
+| List row inside a card | `row radius = card radius − card padding`. Dividers stay straight |
+| Computed radius ≤ 0 (padding ≥ card radius) | `rounded-none`. The padding absorbs the curve |
+
+Tailwind scale: `rounded-lg` 8px · `rounded-xl` 12px · `rounded-2xl` 16px · `rounded-3xl` 24px. Use an arbitrary value (`rounded-[14px]`) when the exact number matters.
+
 ### Shared components
 Every component (button, alert, forms, picker, modal, popover, slides, card, navbar, tabs, loader, list, chart, FAB, …) follows the catalog and Component Spec in `ui-components.mdc` and lives in `components/ui/<group>/`. Behaviors that apply everywhere: Button never double-submits; Alert is never `window.alert`; Modal traps focus and closes on Esc; which loader to use is the table in `icons-states.mdc`; charts use theme colors and a table fallback.
 
@@ -79,6 +114,7 @@ Every component (button, alert, forms, picker, modal, popover, slides, card, nav
 ## Do not
 - Inline styles for colors/spacing that bypass tokens (rare dynamic values excepted)
 - Put a thick single-side border on a rounded container, or run an accent bar the full side length (see Borders & accent indicators)
+- Give a nested child the same radius as its parent, or stack a parent and child accent bar on the same side (see Nested radius)
 - Remove focus rings or back affordances for aesthetics
 - Add a second spacing or type scale outside the Tailwind theme
 - Replace Button/Modal/Form primitives with ad-hoc copies
