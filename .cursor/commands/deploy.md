@@ -48,13 +48,14 @@ Use the project's real names from `.env.example`. **Split frontend + backend / w
 - [ ] Server `.env` is written from this environment's secrets (never from git)
 - [ ] HTTPS / CDN SSL mode correct; SPA fallback rules if an SPA; uploads writable but not executable
 - [ ] Debug tooling and one-time runners not publicly reachable; **production: `APP_DEBUG=false`, no `debug` in error responses, error-console code absent from the build** (`error-log.mdc`)
+- [ ] **Website launch audit:** `docs/website-launch-audit.md` exists and is current for this change; **no Critical FAIL**. If missing or stale, run `/website-launch-audit` (then `fix` / `recheck` as needed) before promoting production (`implementation-phases.mdc` P5.5)
 - [ ] **Staging:** `noindex` (header + meta + `robots.txt`), STAGING banner, sandbox payments, mail sink, analytics off
-- [ ] **Production:** staging verified this exact change; approval given; error tracking + backups on; seeds **not** run
+- [ ] **Production:** staging verified this exact change; **P5.5 audit clear of Critical FAIL**; approval given; error tracking + backups on; seeds **not** run
 
 ## 4. Steps
 1. `develop` push → workflow deploys **staging** (or `/deploy staging`)
-2. Verify on staging: smoke test (health, auth, one critical write) + this checklist
-3. Promote: PR `develop → main` → merge → workflow pauses for **production approval** → deploys
+2. Verify on staging: smoke test (health, auth, one critical write) + this checklist; run or refresh `/website-launch-audit` against staging when preparing to ship
+3. Promote: confirm audit report has **no Critical FAIL** → PR `develop → main` → merge → workflow pauses for **production approval** → deploys
 4. Each deploy: check secrets → test → build with the environment's host → write server `.env` → `db:up` → upload (FTP action, or SSH rsync to a new release + atomic switch) → smoke test
 5. Purge CDN cache if used; confirm the client calls the live API host, not localhost
 Hotfix: branch from `main` → PR → `main` (production) → back-merge into `develop`.
@@ -66,6 +67,7 @@ Hotfix: branch from `main` → PR → `main` (production) → back-merge into `d
 
 ## Do Not
 - Deploy production without approval, or skip staging when the Profile has it (hotfix path excepted)
+- Deploy production with open **Critical** findings in `docs/website-launch-audit.md`, or without running `/website-launch-audit` when the report is missing/stale
 - Seed production, leave staging indexable, or share one database/secret values across environments
 - Add a production env key without the same key in `.env.example` and in **both** GitHub Environments
 - Hardcode any API host in web or mobile source; leave debug tooling public

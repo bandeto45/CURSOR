@@ -40,3 +40,7 @@ alwaysApply: false
 - Do not invent fake ratings or reviews
 
 To disable later: set SEO to `off` in Project Profile + `settings.json` and stop extending SEO machinery.
+
+## Launch verification
+
+Before production, `/website-launch-audit` verifies meta, OG/Twitter, favicon, sitemap/robots (items 7–10) with evidence. Detail: `.cursor/reference/website-launch-audit.md`. Do not duplicate those procedures here.

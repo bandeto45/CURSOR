@@ -14,3 +14,4 @@ alwaysApply: false
 3. Per endpoint: happy · validation fail (422) · unauthenticated (401) · forbidden (403) · not found (404).
 4. Name tests by behavior, not implementation.
 5. Never merge knowingly broken tests; if no runner exists yet, say so instead of faking coverage.
+6. **Website launch audit** (`/website-launch-audit`) may run the suite and other verifiers: record real output only; never fabricate results. If a runner or URL is missing, the audit item is `NOT VERIFIED` — not a fake PASS.

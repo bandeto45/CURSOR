@@ -15,7 +15,7 @@ alwaysApply: false
 | **P2** | Mock UI + mock data | Every route built to `route-layouts.mdc` on mock adapters — no real API |
 | **P3** | API backend | Real API on applied schema, endpoint by endpoint — UI stays on mocks |
 | **P4** | Integration | Wire UI → API feature by feature; remove/replace mocks |
-| **P5** | Cleanup & ship | Dead code, docs, regression, security/perf pass, deploy checklist |
+| **P5** | Cleanup & ship | Dead code, docs, regression, security/perf pass, website launch audit, deploy checklist |
 
 ## P1 — Foundation
 
@@ -133,7 +133,8 @@ Every `P4-Fnn` box is done only when, for that feature alone: `mockApi` calls ar
 Shared steps are one box. **Each feature’s final pass is its own box** (`P5-Fnn`), written here at P1.6. If a feature has many routes, split it (`P5-Fnn-Rnn`). Do not keep one item that means “regression of the whole app”.
 
 - [ ] P5.2 **Docs shell** — README, setup, env, migrate + seed commands, GitHub Secret **names** (not values). Each feature’s API lines are written on its `P5-Fnn` box
-- [ ] P5.6 **Deploy** — `/deploy setup` done (workflows from `templates/ci/`, GitHub Environments + secrets complete in each); staging deployed and verified with the `/deploy` checklist; production promoted with approval; rollback tested
+- [ ] P5.5 **Website launch audit** — `/website-launch-audit` run; report in `docs/website-launch-audit.md`; **no Critical FAIL** before production. Detail: `.cursor/reference/website-launch-audit.md`. Use `fix` / `recheck` for remediation
+- [ ] P5.6 **Deploy** — `/deploy setup` done (workflows from `templates/ci/`, GitHub Environments + secrets complete in each); staging deployed and verified with the `/deploy` checklist; **P5.5 clear of Critical FAIL**; production promoted with approval; rollback tested
 - [ ] P5.6a **Production has no debug** — `APP_DEBUG=false`, no `debug` in responses, error-console code absent from the production build
 - [ ] P5.1 **Leftover sweep** — after every `P5-Fnn` box is checked: delete dead code that no feature box owned
 - [ ] P5.7 **Phase notes closed** — `phase-plan.mdc` rows for finished boxes are `done` / `deferred`; Profile Current phase = `done`
@@ -148,7 +149,7 @@ Copy once per `F-nn`. Split into `P5-Fnn-Rnn` when that feature has more than on
 
 Every `P5-Fnn` box is done only when, for that feature alone: its unused routes, components, mocks, and flags are deleted; its endpoints are in the API reference; regression passes for each role that uses it, on the critical flow, at mobile · tablet · desktop; a11y is checked on its forms (focus, contrast, reduced motion); security smoke covers its authz, uploads, and injection points; its main page is checked for bundle chunk and image size.
 
-**Exit (P5 → done):** every `P5-Fnn` box is checked; shared boxes above are checked; no open P1–P4 items unless the dev marked them `deferred (reason)`. Ship only when the **exit gate** below passes.
+**Exit (P5 → done):** every `P5-Fnn` box is checked; shared boxes above are checked (including **P5.5** website launch audit with no Critical FAIL, or `deferred (reason)`); no open P1–P4 items unless the dev marked them `deferred (reason)`. Ship only when the **exit gate** below passes.
 
 ---
 

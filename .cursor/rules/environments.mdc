@@ -30,7 +30,7 @@ feature/* ──PR──▶ develop ──push──▶ deploy STAGING ──ver
 hotfix/*  ──PR──▶ main ─────────────────────────────────────▶ deploy PRODUCTION (+ back-merge into develop)
 ```
 - PRs run CI (`ci.yml`: install · lint · test · build); failing CI blocks merge.
-- Promote only what staging verified: smoke test + the `/deploy` checklist on staging first.
+- Promote only what staging verified: smoke test + the `/deploy` checklist on staging first. Production also requires `/website-launch-audit` with **no Critical FAIL** (`docs/website-launch-audit.md`; P5.5).
 - `local + production` only: deploy from `main` with the production approval gate.
 
 ### 4. Build & deploy behavior
@@ -39,7 +39,7 @@ hotfix/*  ──PR──▶ main ───────────────�
 - **Migrations** run in the deploy job with `db:up` (`database.mdc`): staging first; **production: take/confirm a backup before migrating**. Seeds: staging only when flagged; **never production**.
 - **Deploy method** (Profile → **Deploy method**: `ftp` \| `ssh`): the AI recommends `ssh` (rsync + remote commands, atomic swap) when the host offers SSH, else `ftp`/FTPS. FTP can't run commands, so migrations run from CI against the remote DB (`DB_*` must be reachable from the runner) or through the host's own tooling.
 - Staging extras: visible **STAGING** banner, `noindex` (header + meta + `robots.txt`), sandbox payments, mail to a sink, analytics off.
-- Production extras: HTTPS, debug off, error tracking, backups, tested rollback (`/deploy` → Rollback).
+- Production extras: HTTPS, debug off, error tracking, backups, tested rollback (`/deploy` → Rollback); launch audit clear of Critical findings (`/website-launch-audit`).
 
 ### 5. Flow (`format.mdc`)
 1. **Ask** (intake topic 9): which environments, hosting per environment, FTP or SSH, separate hosts/paths.

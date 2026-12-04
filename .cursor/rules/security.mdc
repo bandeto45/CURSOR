@@ -19,3 +19,4 @@ alwaysApply: false
 7. **IDOR:** every object access checks ownership unless the role allows it; admin/staff get least privilege.
 8. Security headers (CSP etc.) suitable to the stack/host; audit dependencies on a cadence when a lockfile exists.
 9. Write short threat notes for auth, uploads, admin, and payment flows from the concept.
+10. **Launch verification:** `/website-launch-audit` checks secrets not on the frontend, HTTPS, and spam protection (items 4–6). Detail: `.cursor/reference/website-launch-audit.md`. Do not duplicate those procedures here.

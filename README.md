@@ -54,7 +54,7 @@ Everything lands in files: Profile in `CURSOR.md`, then `concept-domain.mdc` →
 | **P2** Mock UI | Every route to its layout on mock data |
 | **P3** API | Endpoint by endpoint, server validation + authz |
 | **P4** Integration | UI ↔ API, mocks removed |
-| **P5** Cleanup & ship | Dead code, docs, regression, deploy checklist |
+| **P5** Cleanup & ship | Dead code, docs, regression, website launch audit, deploy checklist |
 
 One function at a time; each phase ends with `/phase-exit`.
 
@@ -96,5 +96,6 @@ AGENTS.md · CLAUDE.md      # Tiny pointers
 | `/phase-exit` | End-of-phase gate |
 | `/pr-review` · `/fix-issue` · `/lint` · `/test` | Review, diagnose, lint, test |
 | `/deploy` | `setup` · `staging` · `production` · `rollback` — FTP or SSH, **GitHub Environments + Secrets** per environment, approval gate on production |
+| `/website-launch-audit` | 20-point launch QA (`fix` · `recheck`); report in `docs/website-launch-audit.md`; required before production (P5.5) |
 
 Repository: [github.com/bandeto45/CURSOR](https://github.com/bandeto45/CURSOR)

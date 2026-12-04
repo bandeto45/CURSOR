@@ -46,7 +46,8 @@ Chain with `;`: `.b R-01; .b R-02`. Deploy/delete/push always ask you to confirm
 | Tweak one component | `Make the order-summary Card denser on mobile — use className overrides and record it in Overrides.` |
 | Add a feature | `Add feature: <idea>. Update concept-domain and phase-plan first, then wait for my OK.` |
 | Close a phase | `/phase-exit` |
-| Deploy | `/deploy setup` → `/deploy staging` → `/deploy production` |
+| Website launch audit (P5) | `/website-launch-audit` · `/website-launch-audit fix` · `/website-launch-audit recheck` |
+| Deploy | `/deploy setup` → `/deploy staging` → `/deploy production` (production needs audit clear of Critical FAIL) |
 | Switch AI | `Read CURSOR.md and continue. Append to the Handoff Log when you finish.` |
 | Show this guide | `/guide` · `/guide tokens` · `/guide prompts` |
 

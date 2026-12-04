@@ -49,6 +49,7 @@ alwaysApply: true
 - Hardcode production hosts, FTP, or DB credentials (web **or** mobile)
 - Add an env key without the same key in `.env.example` **and** in every GitHub Environment (`staging`, `production`)
 - Deploy live with secrets only in a local `.env`; deploy production without approval or (when the Profile has staging) without staging verification
+- Deploy production with open **Critical** `/website-launch-audit` failures (or with no current `docs/website-launch-audit.md` when shipping a web surface)
 - Seed production, leave staging indexable, or reuse one database/secret set across environments
 - Ask for or write secret values in chat, files, or commits
 - Run destructive git/db commands without explicit dev confirmation

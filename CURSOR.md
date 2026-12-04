@@ -79,7 +79,7 @@ Locked, not asked: CSS = **Tailwind**; UX = simplified, easy to use, eye-comfort
 | **P2** | Mock UI | Every route to its layout block on mocks; forms + client validation |
 | **P3** | API | Endpoint by endpoint; server validation + authz; UI stays on mocks |
 | **P4** | Integration | UI ↔ API feature by feature; mocks removed |
-| **P5** | Cleanup & ship | Dead code, docs, regression, security/perf, deploy checklist |
+| **P5** | Cleanup & ship | Dead code, docs, regression, security/perf, website launch audit, deploy checklist |
 
 One phase at a time. Each phase ends with `/phase-exit`: code review, find gaps, fix them, then the dev says **exit OK**. The next phase does not start until that gate is **passed**.
 
@@ -105,6 +105,7 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | 2026-11-29 | Cursor | pack | Added "Borders & accent indicators" to `ui-styling.mdc` and a global ban in `restrictions.mdc`: no thick single-side border on rounded containers; use an inset `before:` accent bar (2–4px, 70–80% length, inner-facing rounded ends, token colors). Live sample: `component.html` | — |
 | 2026-11-30 | Cursor | pack | Added "Nested radius (concentric corners)" to `ui-styling.mdc`: inner radius = outer − padding; accent-level and clipping rules for parent/child cards; nested sample (2b) in `component.html` | — |
 | 2026-11-30 | Cursor | pack | Added "Content inside a rounded card" to `ui-styling.mdc`: buttons, inputs, images, list rows, segmented groups use the same inner-radius formula; pills exempt; flush images take the card corners; sample 2c in `component.html` | — |
+| 2026-12-03 | Cursor | pack | Added `/website-launch-audit` (20-point launch QA + `reference/website-launch-audit.md`); P5.5 gate; production deploy blocked on Critical FAIL; pointers in seo/security/testing/environments/restrictions | — |
 
 ---
 
@@ -121,7 +122,7 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | **P2 building a screen** | its `R-nn` block in `route-layouts` · its wireframe (`reference/wireframes/<group>.md`, grammar: `reference/wireframe-patterns.md`) · `ui-styling` · `ui-components` §1b + `reference/components/implementation.md` + the group file of the components it uses · `forms` · `icons-states` · `transitions` · `validation` (client) |
 | **P3 API** | `backend` · `database` · `security` · `validation` (server) · `testing` · `error-log` (debug envelope, `/health`) |
 | **P4 integration** | `backend` · `validation` · `testing` + the P2 files for the screen being wired |
-| **Environments / deploy / P5 ship** | `environments` · `/deploy` · `templates/ci/` · `testing` · `security` · `seo` (if on) |
+| **Environments / deploy / P5 ship** | `environments` · `/deploy` · `templates/ci/` · `testing` · `security` · `seo` (if on) · `/website-launch-audit` · `reference/website-launch-audit.md` (P5.5 before production) |
 | **Debugging / error popup / broken UI or API** | `error-log` (+ `templates/error-console/`) |
 | **A reference is given** | `references` |
 
@@ -156,7 +157,7 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | Scoped | `backend.mdc` · `security.mdc` · `testing.mdc` · `seo.mdc` | Apply to matching files (`globs`) |
 | **Project (AI-filled)** | `concept-domain.mdc` · `route-layouts.mdc` · `phase-plan.mdc` · `skills/frontend-design/SKILL.md` | This project's decisions. `phase-plan.mdc` is the function split under each P-item, not a second implementation list |
 
-Other: `.cursor/commands/` (`/install-cursor-pack`, `/project-intake`, `/guide`, `/phase-exit`, `/pr-review`, `/fix-issue`, `/deploy`, `/test`, `/lint`) · `.cursor/agents/` (review, debug, test, docs, security, refactor personas) · `.cursor/hooks/` (pre-commit, lint-on-save) · `.cursor/reference/` (on-demand detail: components, layout patterns, migrations) · `.cursor/templates/` (deck-react, proposal-doc, guide, ci, error-console) · `.cursor/adapters/sync-ai-adapters.sh` (pointer files) · `.cursor/adapters/help.sh` (token-free shortcuts/commands/tips in a terminal) · `.cursor/settings.json` (metadata, globs, flags).
+Other: `.cursor/commands/` (`/install-cursor-pack`, `/project-intake`, `/guide`, `/phase-exit`, `/pr-review`, `/fix-issue`, `/deploy`, `/website-launch-audit`, `/test`, `/lint`) · `.cursor/agents/` (review, debug, test, docs, security, refactor personas) · `.cursor/hooks/` (pre-commit, lint-on-save) · `.cursor/reference/` (on-demand detail: components, layout patterns, migrations, website-launch-audit) · `.cursor/templates/` (deck-react, proposal-doc, guide, ci, error-console) · `.cursor/adapters/sync-ai-adapters.sh` (pointer files) · `.cursor/adapters/help.sh` (token-free shortcuts/commands/tips in a terminal) · `.cursor/settings.json` (metadata, globs, flags).
 
 ---
 

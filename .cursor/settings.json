@@ -131,7 +131,7 @@
   },
   "reference": {
     "directory": ".cursor/reference",
-    "note": "Read on demand: components/<group>.md, layout-patterns.md, migrations.md · usage-guide.md (/guide)"
+    "note": "Read on demand: components/<group>.md, layout-patterns.md, migrations.md, website-launch-audit.md · usage-guide.md (/guide)"
   },
   "environments": {
     "list": [
