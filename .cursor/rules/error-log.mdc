@@ -1,7 +1,7 @@
 ---
 description: Error Console — a dev toggle that shows an error-log popup for UI, backend/API, and status problems; off by default, never in production
 alwaysApply: false
-globs: "**/*.{jsx,tsx,js,ts,vue,html},api/**,server/**,backend/**"
+globs: ".cursor/templates/error-console/**,**/*ErrorConsole*.{jsx,tsx,js,ts},**/error-console*.{js,ts,jsx,tsx},**/error-log*.{js,ts,jsx,tsx},**/ErrorLog*.{jsx,tsx,js,ts},**/debug-panel/**,**/*DebugPanel*.{jsx,tsx,js,ts}"
 ---
 
 # Error console

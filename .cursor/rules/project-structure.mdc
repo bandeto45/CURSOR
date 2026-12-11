@@ -1,12 +1,11 @@
 ---
 description: Ready structure per surface — web, mobile, or web + mobile in ONE project with Layout Responsive; React.js or Native flavor
 alwaysApply: false
-globs: "src/**/*.{jsx,tsx,js,ts,vue,html,css},app/**/*.{jsx,tsx,js,ts,vue,html,css},components/**/*.{jsx,tsx,js,ts,vue,html,css},pages/**/*.{jsx,tsx,js,ts,vue,html,css},routes/**/*.{jsx,tsx,js,ts,vue,html,css}"
 ---
 
 # Project structure
 
-> Purpose: one ready folder/flow pattern per surface so every project — and every AI — builds the same shape. Read at P1 (skeleton) and whenever adding a route, shell, or feature.
+> Purpose: one ready folder/flow pattern per surface so every project — and every AI — builds the same shape. **No edit-time globs** — Load map only: Intake / P1 (skeleton) and whenever adding a route, shell, or feature (`CURSOR.md` §6).
 
 ## Rules
 

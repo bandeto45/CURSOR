@@ -106,6 +106,8 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | 2026-11-30 | Cursor | pack | Added "Nested radius (concentric corners)" to `ui-styling.mdc`: inner radius = outer − padding; accent-level and clipping rules for parent/child cards; nested sample (2b) in `component.html` | — |
 | 2026-11-30 | Cursor | pack | Added "Content inside a rounded card" to `ui-styling.mdc`: buttons, inputs, images, list rows, segmented groups use the same inner-radius formula; pills exempt; flush images take the card corners; sample 2c in `component.html` | — |
 | 2026-12-03 | Cursor | pack | Added `/website-launch-audit` (20-point launch QA + `reference/website-launch-audit.md`); P5.5 gate; production deploy blocked on Critical FAIL; pointers in seo/security/testing/environments/restrictions | — |
+| 2026-12-11 | Cursor | pack | Token audit (context-engineering): always-on ~31KB; frontend glob stack can auto-attach ~6 rules (~38KB) on any `src/**` edit — seo/error-log globs widest; design-direction 318 lines install catalog; handoff log growing in always-on brain. Fixes pending | Confirm which REC-token fixes to apply |
+| 2026-12-11 | Cursor | pack | REC-token-1 **A accepted**: narrowed `seo` globs to layout/head/meta/sitemap/seo/JsonLd; narrowed `error-log` globs to error-console template + ErrorConsole/debug-panel paths; removed edit-time globs from `project-structure` (Load map / P1 + new route/shell only). Updated §6/§7 | Optional later: B handoff archive · C slim design-direction |
 
 ---
 
@@ -118,12 +120,12 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | **Dev asks how to use it / tips** | `reference/usage-guide.md` (`/guide`) |
 | **Every session** | Profile · Handoff Log · the current phase's checkboxes in **`implementation-phases.mdc`** (what is implemented — jump to its `## P<n>` heading, not the whole file) · `phase-plan.mdc` only for the functions under the open checkbox |
 | **Phase exit** | Checkboxes in `implementation-phases.mdc` · `/phase-exit` |
-| **Intake / P1** | `reference/intake.md` · `concept-domain` · `design-direction` · `layout-strategy` (+ `reference/layout-patterns.md`) · `route-layouts` · `project-structure` · `database` (+ `reference/migrations.md`) · `proposal` (+ `templates/`) |
-| **P2 building a screen** | its `R-nn` block in `route-layouts` · its wireframe (`reference/wireframes/<group>.md`, grammar: `reference/wireframe-patterns.md`) · `ui-styling` · `ui-components` §1b + `reference/components/implementation.md` + the group file of the components it uses · `forms` · `icons-states` · `transitions` · `validation` (client) |
+| **Intake / P1** | `reference/intake.md` · `concept-domain` · `design-direction` · `layout-strategy` (+ `reference/layout-patterns.md`) · `route-layouts` · `project-structure` (Load map only — no edit-time globs) · `database` (+ `reference/migrations.md`) · `proposal` (+ `templates/`) |
+| **P2 building a screen** | its `R-nn` block in `route-layouts` · its wireframe (`reference/wireframes/<group>.md`, grammar: `reference/wireframe-patterns.md`) · `ui-styling` · `ui-components` §1b + `reference/components/implementation.md` + the group file of the components it uses · `forms` · `icons-states` · `transitions` · `validation` (client) · `project-structure` only when adding a route/shell |
 | **P3 API** | `backend` · `database` · `security` · `validation` (server) · `testing` · `error-log` (debug envelope, `/health`) |
 | **P4 integration** | `backend` · `validation` · `testing` + the P2 files for the screen being wired |
-| **Environments / deploy / P5 ship** | `environments` · `/deploy` · `templates/ci/` · `testing` · `security` · `seo` (if on) · `/website-launch-audit` · `reference/website-launch-audit.md` (P5.5 before production) |
-| **Debugging / error popup / broken UI or API** | `error-log` (+ `templates/error-console/`) |
+| **Environments / deploy / P5 ship** | `environments` · `/deploy` · `templates/ci/` · `testing` · `security` · `seo` (if on — also auto on head/meta/sitemap/layout/seo paths) · `/website-launch-audit` · `reference/website-launch-audit.md` (P5.5 before production) |
+| **Debugging / error popup / broken UI or API** | `error-log` (+ `templates/error-console/`; globs only on console/debug-panel files, not every UI edit) |
 | **A reference is given** | `references` |
 
 **Read project files by ID, not whole:** find `R-07`, `F-03`, `E-12`, `T-02`, `U-041` in `route-layouts` / `concept-domain` / `phase-plan` and read just that block or row.
@@ -143,7 +145,7 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | Ops | `environments.mdc` | local · staging · production, GitHub Environments/Secrets, branches, promotion, FTP/SSH |
 | Design | `design-direction.mdc` | AI-recommended look; comfort + return-worthy rules |
 | Design | `layout-strategy.mdc` | normal / layout / auto; breakpoints (patterns: `reference/layout-patterns.md`; wireframes: `reference/wireframe-patterns.md` + `reference/wireframes/`) |
-| Structure | `project-structure.mdc` | Ready folders/shells per surface (web · mobile · web + mobile); React or native flavor; route folder pattern |
+| Structure | `project-structure.mdc` | Ready folders/shells per surface (web · mobile · web + mobile); React or native flavor; route folder pattern — **Load map only** (no edit-time globs) |
 | Deliverable | `proposal.mdc` | P1 proposal deck (React only), Letter-size document, guide |
 | UI | `ui-styling.mdc` | Tailwind system, shared components, motion, frontend conventions |
 | UI | `ui-components.mdc` | Component catalog + Component Spec + customization contract. Finished behavior: `reference/components/implementation.md` |
@@ -154,7 +156,7 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | Logic | `validation.mdc` | Client + server validation |
 | Logic | `database.mdc` | Migration contract (any stack) + schema quality; tools in `reference/migrations.md` |
 | Logic | `implementation-phases.mdc` | **What gets implemented** — P1–P5 checkboxes. P2 one box per route, P3 one per endpoint, P4 and P5 one per feature. Check a box when that slice is done |
-| Scoped | `backend.mdc` · `security.mdc` · `testing.mdc` · `seo.mdc` | Apply to matching files (`globs`) |
+| Scoped | `backend.mdc` · `security.mdc` · `testing.mdc` · `seo.mdc` · `error-log.mdc` | Apply to matching files (`globs`) — keep SEO/error-log paths narrow (not every UI file) |
 | **Project (AI-filled)** | `concept-domain.mdc` · `route-layouts.mdc` · `phase-plan.mdc` · `skills/frontend-design/SKILL.md` | This project's decisions. `phase-plan.mdc` is the function split under each P-item, not a second implementation list |
 
 Other: `.cursor/commands/` (`/install-cursor-pack`, `/project-intake`, `/guide`, `/phase-exit`, `/pr-review`, `/fix-issue`, `/deploy`, `/website-launch-audit`, `/test`, `/lint`) · `.cursor/agents/` (review, debug, test, docs, security, refactor personas) · `.cursor/hooks/` (pre-commit, lint-on-save) · `.cursor/reference/` (on-demand detail: components, layout patterns, migrations, website-launch-audit) · `.cursor/templates/` (deck-react, proposal-doc, guide, ci, error-console) · `.cursor/adapters/sync-ai-adapters.sh` (pointer files) · `.cursor/adapters/help.sh` (token-free shortcuts/commands/tips in a terminal) · `.cursor/settings.json` (metadata, globs, flags).

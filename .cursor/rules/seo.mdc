@@ -1,6 +1,6 @@
 ---
 description: SEO toggle — meta/OG when on; Schema.org JSON-LD required when enabled
-globs: "**/*.{jsx,tsx,js,ts,html,php}"
+globs: "**/layout.{jsx,tsx,js,ts},**/Head*.{jsx,tsx,js,ts},**/seo/**,**/*seo*.{jsx,tsx,js,ts,php},**/robots.txt,**/sitemap*.{xml,js,ts,tsx,php},**/meta*.{jsx,tsx,js,ts},**/JsonLd*.{jsx,tsx,js,ts}"
 alwaysApply: false
 ---
 
