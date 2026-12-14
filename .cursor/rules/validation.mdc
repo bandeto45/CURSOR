@@ -22,6 +22,6 @@ alwaysApply: false
 | Email | Required (if marked) + format |
 | Tel | Required (if marked) + allowed pattern |
 | Password | Required (if marked) + min length (project policy) |
-| Upload | Type allowlist + max size |
+| Upload | Type allowlist + max size; photo/avatar/image fields accept an uploaded file (or camera capture), never a URL/path string |
 | Stepper / number | min, max, step |
 | Select / checkbox | Required membership when marked |

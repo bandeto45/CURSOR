@@ -24,7 +24,7 @@ alwaysApply: false
 | Picker | Custom calendar (select **year**, then **month**, then **day**) and time/datetime — never `<input type="date">`. Full spec in `reference/components/inputs.md` |
 | Stepper | − / value / +, with min/max/step |
 | Editor | Multiline / rich text — shared border, focus, error |
-| Upload | Preview, remove, type/size errors; progress + retry; multiple files *(when the concept needs it)* |
+| Upload | Preview, remove, type/size errors; progress + retry; multiple files *(when the concept needs it)*. **Photos / avatars / record images** use this control or **Avatar upload & crop** (`reference/components/media.md`) — never a text, URL, or path field |
 | Button | Primary / secondary / ghost / danger; text · icon · icon+text |
 | Link `a` | Brand tokens; not default blue |
 
@@ -43,3 +43,4 @@ alwaysApply: false
 ## Do not
 - Mix native unstyled inputs with custom chrome in one form
 - Use one-off heights or colors outside the theme
+- Collect a photo, avatar, or image as a pasted URL, path, or free-text location — upload the file (or capture with camera) and store it on the server

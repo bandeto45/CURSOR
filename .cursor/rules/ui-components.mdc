@@ -68,6 +68,8 @@ Route `/_components` (excluded from production builds and SEO). **Finished** com
 - Respect `prefers-reduced-motion`; dark mode via tokens
 - `aria-label` for icon-only; live regions for alerts/toasts/progress; correct `role`s (below)
 - Lazy-load heavy components (`Chart`, `Player`, `Camera`, `Slides`, pickers, `NetworkTree`)
+- **Chips / badges / status labels / counts** hug content and stay short; never full-width; long copy is not a chip (`ui-styling.mdc`)
+- **Photos / avatars** use Upload or Avatar upload & crop — never a URL/path text field (`forms.mdc`)
 
 ---
 

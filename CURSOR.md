@@ -108,6 +108,7 @@ Read at session start; append one row at session end. Do not reverse another AI'
 | 2026-12-03 | Cursor | pack | Added `/website-launch-audit` (20-point launch QA + `reference/website-launch-audit.md`); P5.5 gate; production deploy blocked on Critical FAIL; pointers in seo/security/testing/environments/restrictions | — |
 | 2026-12-11 | Cursor | pack | Token audit (context-engineering): always-on ~31KB; frontend glob stack can auto-attach ~6 rules (~38KB) on any `src/**` edit — seo/error-log globs widest; design-direction 318 lines install catalog; handoff log growing in always-on brain. Fixes pending | Confirm which REC-token fixes to apply |
 | 2026-12-11 | Cursor | pack | REC-token-1 **A accepted**: narrowed `seo` globs to layout/head/meta/sitemap/seo/JsonLd; narrowed `error-log` globs to error-console template + ErrorConsole/debug-panel paths; removed edit-time globs from `project-structure` (Load map / P1 + new route/shell only). Updated §6/§7 | Optional later: B handoff archive · C slim design-direction |
+| 2026-12-14 | Cursor | pack | REC-scope-1 **accepted**: admin media library optional (not default); pages/posts/site settings stay; member/record photos = file/camera upload only, never URL/path paste. REC-design-1 **accepted**: chips/badges/status labels/counts hug content, short only, never full-width; long copy ≠ chip. Updated `admin`, `concept-domain`, `forms`, `validation`, `intake`, `restrictions`, `ui-styling`, `ui-components`, lists/actions/media/implementation/wireframes, README | — |
 
 ---
 

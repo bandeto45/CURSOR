@@ -59,7 +59,9 @@ Scrim is a button (`aria-label` “Close …”) covering the viewport at `bg-pr
 
 **Select, Switch, Segmented control.** Same field chrome as Input. Segmented control is a radio group, full width on mobile. Switch is `role="switch"`.
 
-**Filter bar.** Search field, then a wrap of status chips. The active chip is `aria-pressed` and uses the action color. Controlled when `onQuery` / `onStatus` are passed; otherwise it keeps its own state.
+**Filter bar.** Search field, then a wrap of status chips. Each chip hugs its short label (`inline-flex w-fit`); the row wraps — chips never stretch to full width. The active chip is `aria-pressed` and uses the action color. Controlled when `onQuery` / `onStatus` are passed; otherwise it keeps its own state.
+
+**Chip / Badge.** Compact marker only: short status word, tag, or count (`4`, `99+`). Root is `inline-flex w-fit` (or equivalent). Never `w-full` or a bar across the row/page. Long sentence or description uses body text or Alert — not chip/pill styling (`ui-styling.mdc`).
 
 **Calendar picker.** Never a native date input. Opens on the year grid, then month, then day. Modes: single, range, multiple. Year pages run from 1900 through 2099. Date math lives in `CalendarPicker.logic` and is unit-tested without the DOM. Opening the panel resets the page before paint (`useLayoutEffect`) so the previous month does not flash. Esc and a click outside close it. A value that is already set opens on the day view.
 
@@ -91,7 +93,7 @@ The route’s `Components:` / `Overrides:` line names which variant. The catalog
 
 **Code block.** Preformatted text, horizontal scroll inside the block, copy control with a focus ring. Not a second editor.
 
-**File input.** Label, native file control styled as the field chrome, chosen file name, error slot. No second upload widget.
+**File input.** Label, native file control styled as the field chrome, chosen file name, error slot. No second upload widget. Photos, avatars, and record images use this (or Avatar upload & crop) — never a URL, path, or paste-path text field.
 
 **Location picker.** Address field plus a map panel. Permission denied, geocode error, and a keyboard address fallback are states, not alerts dumped on the page.
 

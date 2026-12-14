@@ -97,6 +97,19 @@ The same formula applies to every element inside a padded rounded card. Pick the
 
 Tailwind scale: `rounded-lg` 8px · `rounded-xl` 12px · `rounded-2xl` 16px · `rounded-3xl` 24px. Use an arbitrary value (`rounded-[14px]`) when the exact number matters.
 
+### Chips, badges & status labels
+Chips, badges, status labels, and count markers are **compact status markers**, not layout blocks. Catalog: `Chip` / `Badge` / `Avatar` in `reference/components/lists.md`; count on icons/tabs in `reference/components/actions.md`.
+
+| Rule | Apply |
+|------|-------|
+| Width | Hug content: `inline-flex` + `w-fit` (or equivalent). Never `w-full`, never stretch to the full row or page |
+| Content | Short only: status word (`Active`), category/tag, or number (`4`, `99+`). One line; no wrap that turns the pill into a bar |
+| Long text | If the string is a sentence, description, title, or will not fit on one line without stretching — **do not** use chip/pill styling. Use body text, subtitle, or `Alert` |
+| Filters | A filter chip row may wrap; **each** chip still hugs its label. Do not make one chip fill the toolbar |
+| Hit target | Interactive chips keep a ≥ 44px tap area; the **visual** pill stays compact (padding/min-height on the control, not full-width) |
+| Color | Color + short text (or icon); never color alone |
+| Not this | Form **Label** (field name above an input) — that is `forms.mdc`, not a chip |
+
 ### Shared components
 Every component (button, alert, forms, picker, modal, popover, slides, card, navbar, tabs, loader, list, chart, FAB, …) follows the catalog and Component Spec in `ui-components.mdc` and lives in `components/ui/<group>/`. Behaviors that apply everywhere: Button never double-submits; Alert is never `window.alert`; Modal traps focus and closes on Esc; which loader to use is the table in `icons-states.mdc`; charts use theme colors and a table fallback.
 
@@ -115,6 +128,7 @@ Every component (button, alert, forms, picker, modal, popover, slides, card, nav
 - Inline styles for colors/spacing that bypass tokens (rare dynamic values excepted)
 - Put a thick single-side border on a rounded container, or run an accent bar the full side length (see Borders & accent indicators)
 - Give a nested child the same radius as its parent, or stack a parent and child accent bar on the same side (see Nested radius)
+- Stretch a chip, badge, status label, or count to full row/page width, or put long/wrapping copy inside chip/pill styling (see Chips, badges & status labels)
 - Remove focus rings or back affordances for aesthetics
 - Add a second spacing or type scale outside the Tailwind theme
 - Replace Button/Modal/Form primitives with ad-hoc copies

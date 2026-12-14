@@ -16,4 +16,4 @@
 | **Pull-to-refresh** | Overscroll gesture with elastic indicator → refresh → confirm | Only at scroll top; disabled in inner scrollers; reduced-motion = button | Mobile only (desktop: refresh button) |
 | **Swipe actions** | Row swipe reveals actions (archive, delete, more); full-swipe commits with undo | Threshold + haptic hint; keyboard alternative (menu) | Mobile only; desktop uses row menu |
 | **Countdown / Timer** | Deadline countdown, OTP resend timer, session timeout warning | `aria-live` off (announce at milestones), tabular numbers, drift-corrected | Same all classes |
-| **Badge / Counter** | Dot · number (99+) on icons/tabs | Text alternative ("3 unread") | Same |
+| **Badge / Counter** | Dot · number (`4`, `99+`) on icons/tabs; hug content, never full-width | Text alternative ("3 unread"); count is a compact marker beside the control, not a bar across the row/page (`ui-styling.mdc` → Chips, badges & status labels) | Same all classes |

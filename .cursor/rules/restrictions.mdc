@@ -37,7 +37,9 @@ alwaysApply: true
 - Return HTTP `200` with an error-only payload when a proper status exists
 - Mix bare native form controls with the custom form system
 - Use `<input type="date">` or the native date picker instead of the custom calendar (year · month · day)
-- Ship an admin area (when an admin or staff role exists) without **CMS CRUD** (list, detail, create, edit, soft delete) on its records and content, or a report that does not print on **US Letter**, or omit graphs on those reports (`admin.mdc`)
+- Ship an admin area (when an admin or staff role exists) without **CMS CRUD** (list, detail, create, edit, soft delete) on its records and content (pages, posts, site settings — media library only when `concept-domain.mdc` needs a shared public-asset pool), or a report that does not print on **US Letter**, or omit graphs on those reports (`admin.mdc`)
+- Default an admin **media library**, or collect photos/avatars as a URL, path, or paste-path text field — use file/camera upload (`admin.mdc`, `forms.mdc`)
+- Stretch a **chip**, **badge**, **status label**, or **count** to full row/page width, or apply chip/pill styling to a long sentence or description (`ui-styling.mdc`)
 - Skip shared 404 / status-error / empty screens, skeletons, or lazy load
 - Mix Bootstrap/MUI/other themes with the Tailwind product skin
 - Put a thick single-side border (`border-l/r/t/b-*` above 1px) on a rounded container (`rounded-*`) — use the inset `before:` accent bar in `ui-styling.mdc`

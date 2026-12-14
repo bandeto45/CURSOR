@@ -49,7 +49,7 @@ MOBILE <768 (list)              MOBILE <768 (detail, pushed)     TABLET/DESKTOP 
 └──────────────────┘           └──────────────────┘             └───────────┴──────────────────┘
 ```
 - **Photo:** leading avatar/thumbnail (40px mobile/tablet row, 48px desktop row) left of each row, only when the entity has one (person, branch, vehicle) — never on text-only rows (e.g. ledger entries).
-- **Icons:** status icon or color `Badge`/`Chip` right-aligned in each row; chevron `›` at the row's far right on mobile signals "opens detail."
+- **Icons:** status icon or compact `Badge`/`Chip` (hug content, short label/number only — never full-width) right-aligned in each row; chevron `›` at the row's far right on mobile signals "opens detail."
 - **Buttons:** primary "create" as a header-row icon-button or full `Button`; the detail pane's own primary action sits top-right of its own header.
 - **Menu:** none added — inherits the page's existing shell nav.
 - **Sections, in order:** Header (title + primary action) → Search/Filter → Row list → (tablet/desktop only) Detail pane.
@@ -70,7 +70,7 @@ MOBILE <768 (card list)         TABLET (condensed table)              DESKTOP (f
 └──────────────────┘
 ```
 - **Photo:** only when a row's entity has an avatar/thumbnail column (user/branch/vehicle) — first data column, 32px (table row) / 40px (card); never a decorative photo.
-- **Icons:** status `Badge`/`Chip` per row (color + short label, never color alone); sort-direction icon in the column header on hover/focus; row action icons (view/edit), 20px, right-aligned.
+- **Icons:** status `Badge`/`Chip` per row (color + short label/number, never color alone, never full-width); sort-direction icon in the column header on hover/focus; row action icons (view/edit), 20px, right-aligned.
 - **Buttons:** bulk-action buttons appear only once ≥1 row is selected, in the toolbar; per-row action as a text/icon `Button` at the row's right edge; "Create new" `Button` top-right of the title row at every breakpoint.
 - **Menu:** none added.
 - **Sections, in order:** Title + Create → Filter/Search → Table/Card list → Pagination (tablet/desktop) — not infinite scroll, unless a specific route says otherwise.

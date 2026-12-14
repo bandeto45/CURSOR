@@ -16,7 +16,9 @@ alwaysApply: false
 ### 2. CMS + CRUD
 - The admin manages two kinds of modules. Both get the same CRUD:
   - **Records** the concept already has: **members**, **orders**, **transactions**, **sales**, plus inventory, payouts, commissions, and any other entity in `concept-domain.mdc`.
-  - **Content** the public site shows: **pages**, **posts / announcements**, **media library**, and **site settings** (name, contact, and other copy an admin should change without a deploy).
+  - **Content** the public site shows: **pages**, **posts / announcements**, and **site settings** (name, contact, and other copy an admin should change without a deploy).
+- **Media library** is **not** a default admin module. Add it only when `concept-domain.mdc` needs a shared asset pool for public content (site chrome, marketing pages). Member avatars and record photos are **not** that pool.
+- **Photos on members and records:** the owner (member, or the role that owns the record) sets them with **Upload** or **Avatar upload & crop** (`forms.mdc`, `reference/components/media.md`). The server stores the file. Never a text field for a URL, path, or pasted file location — not in admin create/edit, not in member profile.
 - Each module has five screens, built from the shared catalog and forms: **list** · **detail** · **create** · **edit** · **remove**.
 - Remove is a **soft delete** (`deleted_at`) when that is the project norm. List can filter to archived rows. Hard delete only when `concept-domain.mdc` says so.
 - Matching API per entity: `list` (filter, sort, paginate) · `get` · `create` · `update` · `delete`. Validate every write on the server. Audit admin writes (`backend.mdc`).
@@ -44,7 +46,9 @@ alwaysApply: false
 
 ## Do not
 - Ship an admin that can only view records — every managed module has create, read, update, and soft delete
-- Skip the content modules (pages, posts, media, site settings) when an admin role exists
+- Skip the content modules (pages, posts, site settings) when an admin role exists
+- Ship a default admin **media library** when members (or record owners) set their own photos, or when the concept has no shared public-asset pool
+- Collect photos as a URL, path, or paste-path text field — use file/camera upload only
 - Ship an admin report that prints on A4, or with no `@page` size, when this rule applies
 - Omit sales, members, orders, or transactions when those entities exist
 - Use a native date input in place of the year / month / day calendar

@@ -40,7 +40,7 @@ Write short prompts with shortcuts — `.go` continue · `.b R-07` build a scree
 
 UI: a **component catalog** (`ui-components.mdc`) — 100+ components (buttons, alerts, forms, pickers, modal/popover, slides, player, camera, charts, lists, feeds, ticket cards, navbars/tabs/toolbars, panels, network trees for unilevel/binary/affiliate, hooks…), each with a spec and a mobile · tablet · desktop layout, shown on a dev-only component page — plus a **transition system** (`transitions.mdc`): native-feel push/pop, sheets and swipe-back gestures on mobile, quiet crossfades on desktop, reduced-motion safe, one transition defined per route.
 
-**Admin** (when the product has an admin or staff role): a **CMS** with **CRUD** (list, detail, create, edit, soft delete) for records (members, orders, transactions, sales, and others) and content (pages, posts, media, site settings); Letter-size printable reports; graphs; a custom calendar picker that selects year, then month, then day (`admin.mdc`).
+**Admin** (when the product has an admin or staff role): a **CMS** with **CRUD** (list, detail, create, edit, soft delete) for records (members, orders, transactions, sales, and others) and content (pages, posts, site settings); Letter-size printable reports; graphs; a custom calendar picker that selects year, then month, then day. **Media library** only when the concept needs a shared public-asset pool. Member/record photos are file/camera **upload**, never a URL/path field (`admin.mdc`).
 
 Surfaces: **web**, **mobile**, or **web + mobile** — always **one project**; `web + mobile` uses **Layout Responsive** (a layout per screen class, never one stretched layout). Ready folder/shell structure for each: `.cursor/rules/project-structure.mdc`.
 
